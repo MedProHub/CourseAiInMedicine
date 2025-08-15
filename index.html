@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedProHub - الخدمات المهنية في المجال الصحي</title>
+  <meta name="description" content="MedProHub - منصة تدريبية احترافية في الذكاء الاصطناعي في المجال الصحي" />
+  <meta name="theme-color" content="#1a73e8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ========== المتغيرات العامة ========== */
+    :root{
+      --primary:#1a73e8;
+      --primary-dark:#0d47a1;
+      --accent:#4caf50;
+      --bg:#f6f9ff;
+      --text:#0f172a;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --danger:#ef4444;
+      --warning:#f59e0b;
+      --shadow: 0 8px 24px rgba(13,71,161,0.08), 0 4px 12px rgba(26,115,232,0.06);
+      --radius:16px;
+      --radius-sm:12px;
+      --radius-xs:8px;
+      --focus:0 0 0 3px rgba(26,115,232,0.25);
+      --grad: linear-gradient(135deg, #1a73e8, #0d47a1);
+      --grad-green: linear-gradient(135deg, #4caf50, #2e7d32);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Cairo", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: radial-gradient(1200px 800px at 90% -10%, rgba(26,115,232,0.12), transparent),
+                  radial-gradient(900px 700px at -10% 10%, rgba(76,175,80,0.10), transparent),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.65;
+    }
+    a{color:var(--primary); text-decoration:none}
+    a:hover{text-decoration:underline}
+    img{max-width:100%}
+    button{
+      cursor:pointer;
+      border:none;
+      background:var(--grad);
+      color:#fff;
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:700;
+      transition:.2s ease;
+      box-shadow:var(--shadow);
+    }
+    button:disabled{opacity:.6; cursor:not-allowed}
+    button.secondary{
+      background:#e8f0fe;
+      color:var(--primary-dark);
+      box-shadow:none;
+    }
+    button.ghost{
+      background:transparent;
+      color:var(--primary);
+      box-shadow:none;
+    }
+    input, select{
+      width:100%;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid #e5e7eb;
+      background:#fff;
+      outline:none;
+      transition:.15s ease;
+      font-size:16px;
+    }
+    input:focus, select:focus{
+      border-color:var(--primary);
+      box-shadow:var(--focus);
+    }
+    label{font-weight:700; font-size:14px; color:#1f2937; display:block; margin-bottom:6px}
+    .hint{font-size:13px; color:var(--muted)}
+    .container{
+      max-width:1100px; margin:0 auto; padding:24px;
+    }
+    .header{
+      background:var(--grad);
+      color:#fff;
+      padding:28px 0 20px;
+      box-shadow:var(--shadow);
+      position:sticky; top:0; z-index:50;
+    }
+    .header-inner{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brand{
+      display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.3px;
+    }
+    .brand-badge{
+      width:42px; height:42px; border-radius:12px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.25), rgba(255,255,255,0.05));
+      display:grid; place-items:center; box-shadow: inset 0 1px 3px rgba(255,255,255,.35);
+    }
+    .brand-title{font-size:18px}
+    .subtitle{opacity:.92; font-weight:600; font-size:13px}
+    .nav-actions{display:flex; align-items:center; gap:10px}
+    .logout-btn{background:#f1f5f9; color:#0f172a}
+    .main{padding:24px 0 48px}
+    .section{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:var(--shadow);
+      margin-bottom:16px;
+    }
+    .tabs{display:flex; gap:8px; background:#eef2ff; padding:6px; border-radius:14px; width:100%; max-width:520px}
+    .tab-btn{
+      flex:1; padding:10px 12px; border-radius:10px; background:transparent; color:#1f2937; box-shadow:none;
+      font-weight:800;
+    }
+    .tab-btn.active{background:#fff; color:var(--primary-dark)}
+    .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    .grid-3{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+    @media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+    .auth-forms{display:grid; gap:16px}
+    .form-row{display:grid; gap:10px}
+    .hstack{display:flex; gap:10px; align-items:center}
+    .phone-row{display:grid; grid-template-columns:140px 1fr; gap:10px}
+    .divider{height:1px; background:#e5e7eb; margin:10px 0}
+    .title{font-size:22px; font-weight:800; margin:0 0 8px}
+    .lead{color:#334155; margin:0 0 8px}
+    .muted{color:var(--muted)}
+    .error{color:var(--danger); font-weight:700; margin-top:6px}
+    .success{color:var(--accent); font-weight:700; margin-top:6px}
+    .hidden{display:none !important}
+    .center{text-align:center}
+    /* التقدّم */
+    .progress-wrap{display:flex; align-items:center; gap:12px}
+    .progress{
+      flex:1; height:12px; background:#e5e7eb; border-radius:999px; overflow:hidden; position:relative
+    }
+    .progress > span{
+      position:absolute; inset-inline-start:0; top:0; height:100%;
+      width:0%; background:var(--grad-green); border-radius:999px; transition:width .3s ease
+    }
+    .progress-label{min-width:95px; font-weight:800}
+    /* بطاقات الوحدات */
+    .units-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px}
+    @media (max-width:900px){.units-grid{grid-template-columns:1fr}}
+    .unit-card{
+      border-radius:16px; padding:16px; background:#fff; box-shadow:var(--shadow); position:relative; overflow:hidden;
+    }
+    .unit-header{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+    .unit-badge{display:inline-flex; align-items:center; gap:8px; font-weight:800; color:#0d47a1}
+    .badge{
+      display:inline-grid; place-items:center; width:32px; height:32px; border-radius:10px; background:#e8f0fe;
+    }
+    .resources{display:grid; gap:10px; margin-top:8px}
+    .resource-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+    .chip{
+      display:inline-flex; align-items:center; gap:8px; background:#f1f5f9; color:#0f172a; padding:8px 10px; border-radius:999px; font-weight:700;
+    }
+    .pdf-link{display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid #e5e7eb; border-radius:999px; font-weight:700}
+    audio{width:100%}
+    .complete-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px}
+    .toggle-complete{background:#ecfdf5; color:#065f46}
+    .toggle-complete.off{background:#fff7ed; color:#7c2d12}
+    .status-dot{
+      width:10px; height:10px; border-radius:50%; background:#d1d5db; display:inline-block; margin-inline-start:6px
+    }
+    .status-dot.done{background:var(--accent)}
+    /* الامتحان */
+    .exam-card{
+      background:linear-gradient(180deg, rgba(76,175,80,.10), rgba(26,115,232,.10)), #fff;
+      border:1px dashed rgba(26,115,232,.25);
+    }
+    .exam-locked{opacity:.55; filter:saturate(.7)}
+    .exam-btn{
+      display:block; width:100%; padding:14px; font-size:18px; font-weight:900; border-radius:14px;
+      background:var(--grad-green)
+    }
+    /* التواصل */
+    .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+    .contact-card{display:flex; gap:12px; align-items:flex-start}
+    .icon{
+      width:24px; height:24px; display:inline-block; color:currentColor
+    }
+    /* التذييل */
+    footer{color:#334155; font-weight:700; text-align:center; padding:20px 0}
+    /* toast */
+    .toast{
+      position:fixed; inset-inline-end:16px; bottom:16px; background:#0f172a; color:#fff; padding:12px 14px; border-radius:12px; box-shadow:var(--shadow);
+      z-index:9999; transform:translateY(20px); opacity:0; transition:.25s ease;
+    }
+    .toast.show{transform:translateY(0); opacity:1}
+    /* Modal */
+    .modal-backdrop{
+      position:fixed; inset:0; background:rgba(2,6,23,.55); display:none; align-items:center; justify-content:center; z-index:9998;
+      padding:16px;
+    }
+    .modal-backdrop.show{display:flex}
+    .modal{
+      width:100%; max-width:520px; background:#fff; border-radius:16px; box-shadow:var(--shadow); padding:16px;
+    }
+    .modal .actions{display:flex; gap:10px; justify-content:space-between; margin-top:10px}
+    /* تأثيرات تمرير */
+    .reveal{opacity:0; transform:translateY(10px); transition:.4s ease}
+    .reveal.in-view{opacity:1; transform:none}
+  </style>
+</head>
+<body>
+  <!-- رأس الصفحة -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand" aria-label="MedProHub">
+        <div class="brand-badge" aria-hidden="true">
+          <!-- شعار SVG بسيط -->
+          <svg class="icon" viewBox="0 0 24 24" fill="none">
+            <path d="M4 12a8 8 0 1 0 16 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 4v16M7 9h10M7 15h10" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">MedProHub</div>
+          <div class="subtitle">الخدمات المهنية في المجال الصحي</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button id="logoutBtn" class="logout-btn hidden">تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main container">
+    <!-- قسم المصادقة (تسجيل جديد / تسجيل الدخول) -->
+    <section id="authSection" class="section reveal" aria-labelledby="authTitle">
+      <h2 id="authTitle" class="title">ابدأ الآن</h2>
+      <p class="lead">سجّل حسابًا جديدًا أو ادخل إلى حسابك لعرض المحتوى التعليمي.</p>
+      <div class="tabs" role="tablist" aria-label="التنقل بين التسجيل وتسجيل الدخول">
+        <button id="tabRegister" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelRegister">تسجيل جديد</button>
+        <button id="tabLogin" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelLogin">تسجيل الدخول</button>
+      </div>
+
+      <div class="auth-forms">
+        <!-- نموذج التسجيل -->
+        <form id="formRegister" class="reveal" role="tabpanel" aria-labelledby="tabRegister">
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="regFullName">الاسم الكامل</label>
+              <input id="regFullName" name="full_name" type="text" placeholder="اكتب اسمك الكامل" required />
+            </div>
+            <div class="form-row">
+              <label for="regEmail">البريد الإلكتروني</label>
+              <input id="regEmail" name="email" type="email" placeholder="example@mail.com" />
+              <div class="hint">يفضل إدخال البريد والهاتف معًا لضمان وصول كلمة المرور.</div>
+            </div>
+          </div>
+
+          <div class="phone-row">
+            <div>
+              <label for="regCountry">رمز الدولة</label>
+              <select id="regCountry" name="country_code" aria-label="اختيار رمز الدولة">
+                <option value="+249" selected>السودان +249</option>
+                <option value="+966">السعودية +966</option>
+                <option value="+971">الإمارات +971</option>
+                <option value="+20">مصر +20</option>
+                <option value="+974">قطر +974</option>
+                <option value="+968">عُمان +968</option>
+                <option value="+964">العراق +964</option>
+                <option value="+962">الأردن +962</option>
+                <option value="+961">لبنان +961</option>
+                <option value="+1">الولايات المتحدة +1</option>
+              </select>
+            </div>
+            <div>
+              <label for="regPhone">رقم الهاتف</label>
+              <input id="regPhone" name="phone" type="tel" inputmode="tel" placeholder="900000000" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="regChannel">قناة الإرسال المفضلة</label>
+              <select id="regChannel" name="channel_preferred">
+                <option value="auto" selected>تلقائي (حسب المتاح)</option>
+                <option value="email">البريد الإلكتروني</option>
+                <option value="phone">واتساب/SMS</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="regCountryName">الدولة</label>
+              <input id="regCountryName" name="country_name" type="text" placeholder="الدولة (اختياري)" />
+            </div>
+          </div>
+
+          <div class="hstack">
+            <input id="regTerms" type="checkbox" required aria-describedby="termsHint" />
+            <label for="regTerms" style="margin:0; font-weight:600">أوافق على الشروط والأحكام</label>
+          </div>
+          <div id="termsHint" class="hint">لن تُخزَّن كلمة المرور نصًا صريحًا. ستستلمها عبر البريد أو واتساب/SMS فقط.</div>
+
+          <div class="divider"></div>
+
+          <div class="hstack" style="justify-content:space-between; gap:12px">
+            <button id="btnRegister" type="submit">إنشاء حساب وإرسال كلمة المرور</button>
+            <button type="button" class="ghost" id="toLogin">لديك حساب؟ انتقل لتسجيل الدخول</button>
+          </div>
+          <div id="registerMsg" class="muted" role="status"></div>
+        </form>
+
+        <!-- نموذج تسجيل الدخول -->
+        <form id="formLogin" class="hidden reveal" role="tabpanel" aria-labelledby="tabLogin">
+          <div class="form-row">
+            <label for="loginIdentifier">البريد الإلكتروني أو رقم الهاتف</label>
+            <input id="loginIdentifier" name="identifier" type="text" placeholder="example@mail.com أو 2499xxxxxxx" required />
+          </div>
+          <div class="form-row">
+            <label for="loginPassword">كلمة المرور</label>
+            <input id="loginPassword" name="password" type="password" placeholder="********" required />
+          </div>
+          <div class="hstack" style="justify-content:space-between; flex-wrap:wrap; gap:8px">
+            <div class="hstack">
+              <button id="btnLogin" type="submit">دخول</button>
+              <button id="btnForgot" type="button" class="secondary">نسيت كلمة المرور؟</button>
+            </div>
+            <div class="hstack">
+              <button id="btnResend" type="button" class="ghost" data-cooldown="0">إعادة إرسال كلمة المرور</button>
+            </div>
+          </div>
+          <div id="loginMsg" class="muted" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- قسم المحتوى بعد الدخول -->
+    <section id="contentSection" class="hidden">
+      <!-- شريط التقدم -->
+      <div class="section reveal">
+        <h3 class="title">مسارك التدريبي</h3>
+        <p class="lead">تابع تقدّمك عبر الوحدات. عند الوصول إلى 100% سيتاح لك الامتحان النهائي.</p>
+        <div class="progress-wrap">
+          <div class="progress" aria-label="شريط التقدم">
+            <span id="progressBar"></span>
+          </div>
+          <div id="progressLabel" class="progress-label">0%</div>
+        </div>
+      </div>
+
+      <!-- بطاقات الوحدات -->
+      <div class="section reveal">
+        <h3 class="title">الوحدات التعليمية (8)</h3>
+        <div id="unitsGrid" class="units-grid"></div>
+      </div>
+
+      <!-- قسم الامتحان -->
+      <div class="section exam-card reveal" id="examSection">
+        <h3 class="title">الامتحان النهائي</h3>
+        <p id="examNote" class="lead">أكمل جميع الوحدات لفتح الامتحان.</p>
+        <button id="examBtn" class="exam-btn" disabled>ابدأ الامتحان الآن</button>
+        <div class="hint">سيتم توثيق وقت البدء والانتهاء في النظام.</div>
+      </div>
+
+      <!-- التواصل -->
+      <div class="section reveal">
+        <h3 class="title">تواصل معنا</h3>
+        <div class="contact-grid">
+          <div class="section contact-card">
+            <div class="badge" aria-hidden="true">
+              <!-- أيقونة واتساب -->
+              <svg class="icon" viewBox="0 0 24 24" fill="none">
+                <path fill="#25D366" d="M12 2a10 10 0 0 0-8.66 15.05L2 22l5.17-1.34A10 10 0 1 0 12 2z"/>
+                <path fill="#fff" d="M17.3 14.27c-.24.68-1.2 1.24-1.9 1.41-.5.12-1.15.22-3.34-.69-2.79-1.2-4.6-4.14-4.74-4.33-.14-.19-1.13-1.51-1.13-2.88 0-1.37.7-2.03.95-2.3.25-.27.55-.34.74-.34.19 0 .37 0 .53.01.17.01.4-.07.63.48.24.58.82 2 .9 2.14.07.14.11.3.02.49-.09.19-.13.3-.26.46-.13.16-.27.36-.38.49-.12.13-.24.28-.1.53.14.25.61 1 1.31 1.62.9.8 1.66 1.05 1.91 1.18.25.13.4.11.56-.07.16-.18.64-.74.81-1 .17-.26.35-.22.58-.13.24.09 1.52.72 1.78.85.26.13.43.19.49.3.06.12.06.69-.18 1.37z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="title" style="font-size:18px">تواصل عبر الواتساب</div>
+              <p class="muted">للحصول على الكتالوج والدعم الفني</p>
+              <a class="pdf-link" href="https://wa.me/249906933335" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M12 4l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                WhatsApp: +249906933335
+              </a>
+            </div>
+          </div>
+          <div class="section contact-card">
+            <div class="badge" aria-hidden="true">
+              <!-- أيقونة بريد -->
+              <svg class="icon" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="14" rx="2" stroke="#0d47a1" stroke-width="2"/>
+                <path d="M4 7l8 6 8-6" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="title" style="font-size:18px">البريد الإلكتروني</div>
+              <p class="muted">للاستفسارات والدعم الأكاديمي</p>
+              <a class="pdf-link" href="mailto:medprohub.mph@gmail.com">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M12 4l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                medprohub.mph@gmail.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- تذييل -->
+      <footer>
+        <div>© 2025 MedProHub. جميع الحقوق محفوظة</div>
+        <div class="muted">الذكاء الاصطناعي في الطب - من النظرية إلى التطبيق</div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <!-- Modal تأكيد إكمال الوحدة -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle" class="title" style="font-size:18px">تأكيد</h3>
+      <p id="modalMessage" class="lead"></p>
+      <div class="actions">
+        <button id="modalConfirm">تأكيد</button>
+        <button id="modalCancel" class="secondary">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /************************************************************
+     * إعدادات قابلة للتعديل (استبدل PLACEHOLDER بالقيم الفعلية)
+     ************************************************************/
+    const API_BASE = "https://script.google.com/macros/s/DEPLOYMENT_ID/exec"; // Google Apps Script Web App
+    const API_KEY  = "YOUR_SECURE_API_KEY_HERE"; // مفتاح سري ترسله في الرؤوس/المعلمات
+    const GOOGLE_FORMS_URL = "https://docs.google.com/forms/d/FORM_ID/viewform";
+    const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/USERNAME/REPO/BRANCH/"; // مثال: USER/medprohub/main/
+
+    // تفعيل وضع العرض التجريبي بدون خادم إذا لم يتم ضبط API_BASE
+    const DEMO_MODE = !API_BASE || API_BASE.includes("DEPLOYMENT_ID");
+
+    /***********************
+     * بيانات الوحدات (8)
+     ***********************/
+    const UNITS = [
+      {
+        id:1,
+        title:"مقدمة الذكاء الاصطناعي",
+        desc:"نظرة شاملة على تاريخ الذكاء الاصطناعي ومفاهيمه وأنواعه وتطبيقاته العامة.",
+        pdf:"units/unit1/unit1.pdf",
+        audios:[
+          {name:"intro.mp3", path:"units/unit1/audio/intro.mp3"},
+          {name:"history.mp3", path:"units/unit1/audio/history.mp3"}
+        ]
+      },
+      {
+        id:2,
+        title:"التعلم الآلي في الطب",
+        desc:"أساسيات التعلم الآلي والخوارزميات الإشرافية وغير الإشرافية وتطبيقاتها الطبية.",
+        pdf:"units/unit2/unit2.pdf",
+        audios:[
+          {name:"basics.mp3", path:"units/unit2/audio/basics.mp3"},
+          {name:"applications.mp3", path:"units/unit2/audio/applications.mp3"}
+        ]
+      },
+      {
+        id:3,
+        title:"معالجة البيانات الطبية",
+        desc:"تنظيف البيانات الطبية، التعامل مع القيم المفقودة، المعايير والخصوصية وإعداد البيانات للنمذجة.",
+        pdf:"units/unit3/unit3.pdf",
+        audios:[
+          {name:"data_cleaning.mp3", path:"units/unit3/audio/data_cleaning.mp3"}
+        ]
+      },
+      {
+        id:4,
+        title:"رؤية الكمبيوتر",
+        desc:"أساسيات الرؤية الحاسوبية، الشبكات الالتفافية، وتحليل الصور الطبية.",
+        pdf:"units/unit4/unit4.pdf",
+        audios:[
+          {name:"cv_fundamentals.mp3", path:"units/unit4/audio/cv_fundamentals.mp3"}
+        ]
+      },
+      {
+        id:5,
+        title:"معالجة اللغة الطبيعية",
+        desc:"تحليل النصوص الطبية، النماذج اللغوية واستخراج المعلومات من السجلات السريرية.",
+        pdf:"units/unit5/unit5.pdf",
+        audios:[
+          {name:"nlp_clinical.mp3", path:"units/unit5/audio/nlp_clinical.mp3"}
+        ]
+      },
+      {
+        id:6,
+        title:"التطبيقات السريرية",
+        desc:"حالات استخدام عملية في التشخيص والدعم السريري ومراقبة المرضى.",
+        pdf:"units/unit6/unit6.pdf",
+        audios:[
+          {name:"clinical_cases.mp3", path:"units/unit6/audio/clinical_cases.mp3"}
+        ]
+      },
+      {
+        id:7,
+        title:"تحسين الإدارة بالذكاء الاصطناعي",
+        desc:"تحسين سير العمل وإدارة الموارد والجودة باستخدام الذكاء الاصطناعي.",
+        pdf:"units/unit7/unit7.pdf",
+        audios:[
+          {name:"ops_optimization.mp3", path:"units/unit7/audio/ops_optimization.mp3"}
+        ]
+      },
+      {
+        id:8,
+        title:"الأخلاقيات والتحديات",
+        desc:"المخاطر والاعتبارات الأخلاقية والامتثال والحوكمة في تطبيقات الذكاء الاصطناعي الطبي.",
+        pdf:"units/unit8/unit8.pdf",
+        audios:[
+          {name:"ethics.mp3", path:"units/unit8/audio/ethics.mp3"}
+        ]
+      }
+    ];
+
+    /*********************************
+     * حالة الجلسة والتخزين المحلي
+     *********************************/
+    const state = {
+      session: null, // {trainee_id, full_name, email, phone, token?, progress}
+      completedUnits: new Set(),
+      cooldown: 0
+    };
+
+    const storageKeys = {
+      session: "mph_session",
+      progress: (id)=> `mph_progress_${id}`
+    };
+
+    function saveSession(){
+      if(state.session){
+        localStorage.setItem(storageKeys.session, JSON.stringify(state.session));
+      }
+    }
+    function loadSession(){
+      const raw = localStorage.getItem(storageKeys.session);
+      if(!raw) return null;
+      try{
+        const s = JSON.parse(raw);
+        state.session = s;
+        return s;
+      }catch(e){return null;}
+    }
+    function saveProgress(){
+      if(!state.session) return;
+      const key = storageKeys.progress(state.session.trainee_id);
+      const data = { completed: Array.from(state.completedUnits) };
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+    function loadProgress(){
+      if(!state.session) return;
+      const key = storageKeys.progress(state.session.trainee_id);
+      const raw = localStorage.getItem(key);
+      if(!raw) return {completed:[]};
+      try{ return JSON.parse(raw) }catch(e){ return {completed:[]} }
+    }
+
+    /*****************
+     * أدوات مساعدة
+     *****************/
+    const $ = (sel)=> document.querySelector(sel);
+    const $$ = (sel)=> document.querySelectorAll(sel);
+
+    function toast(msg, type="info"){
+      const t = $("#toast");
+      t.textContent = msg;
+      t.style.background = (type==="error") ? "#991b1b" : (type==="success") ? "#065f46" : "#0f172a";
+      t.classList.add("show");
+      setTimeout(()=> t.classList.remove("show"), 3000);
+    }
+
+    // مبدّل تبويبات
+    function switchTab(tab){
+      const isReg = tab === "register";
+      $("#tabRegister").classList.toggle("active", isReg);
+      $("#tabLogin").classList.toggle("active", !isReg);
+      $("#formRegister").classList.toggle("hidden", !isReg);
+      $("#formLogin").classList.toggle("hidden", isReg);
+      $("#tabRegister").setAttribute("aria-selected", isReg);
+      $("#tabLogin").setAttribute("aria-selected", !isReg);
+    }
+
+    function uuidv4(){
+      // UUID v4 بسيط
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c=>{
+        const r = Math.random()*16|0, v = c === 'x' ? r : (r&0x3|0x8);
+        return v.toString(16);
+      });
+    }
+
+    function generatePassword(len=8){
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$";
+      let out = "";
+      for(let i=0;i<len;i++) out += chars[Math.floor(Math.random()*chars.length)];
+      return out;
+    }
+
+    function validateEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
+    function digitsOnly(v){ return v.replace(/\D/g,""); }
+    function fullPhone(code, number){
+      const num = digitsOnly(number);
+      const c = digitsOnly(code);
+      return num ? `+${c}${num}` : "";
+    }
+
+    function toMinSec(seconds){
+      const m = Math.floor(seconds/60);
+      const s = Math.floor(seconds%60);
+      return `${m}:${s.toString().padStart(2,'0')}`;
+    }
+
+    function getRawUrl(path){
+      const base = GITHUB_RAW_BASE.endsWith("/") ? GITHUB_RAW_BASE : GITHUB_RAW_BASE + "/";
+      return base + path.replace(/^\/+/,"");
+    }
+
+    // نافذة تأكيد
+    const modal = {
+      open(message, onConfirm){
+        $("#modalMessage").textContent = message;
+        $("#modalBackdrop").classList.add("show");
+        const confirmBtn = $("#modalConfirm");
+        const cancelBtn = $("#modalCancel");
+        const onKey = (e)=>{ if(e.key==="Escape"){ cleanup(); } }
+        function cleanup(){
+          $("#modalBackdrop").classList.remove("show");
+          confirmBtn.removeEventListener("click", confirmHandler);
+          cancelBtn.removeEventListener("click", cleanup);
+          document.removeEventListener("keydown", onKey);
+        }
+        function confirmHandler(){
+          cleanup();
+          onConfirm && onConfirm();
+        }
+        confirmBtn.addEventListener("click", confirmHandler);
+        cancelBtn.addEventListener("click", cleanup);
+        document.addEventListener("keydown", onKey);
+      }
+    };
+
+    // تأثيرات كشف أثناء التمرير
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add("in-view");
+          io.unobserve(e.target);
+        }
+      })
+    }, {root:null, rootMargin:"0px", threshold:.1});
+
+    document.addEventListener("DOMContentLoaded", ()=>{
+      $$(".reveal").forEach(el=> io.observe(el));
+
+      // تبديل التبويبات
+      $("#tabRegister").addEventListener("click", ()=> switchTab("register"));
+      $("#tabLogin").addEventListener("click", ()=> switchTab("login"));
+      $("#toLogin").addEventListener("click", ()=> switchTab("login"));
+
+      // النماذج
+      $("#formRegister").addEventListener("submit", onRegister);
+      $("#formLogin").addEventListener("submit", onLogin);
+      $("#btnForgot").addEventListener("click", onForgotPassword);
+      $("#btnResend").addEventListener("click", onResendPassword);
+
+      // امتحان
+      $("#examBtn").addEventListener("click", onStartExam);
+
+      // خروج
+      $("#logoutBtn").addEventListener("click", doLogout);
+
+      // استعادة جلسة سابقة
+      const s = loadSession();
+      if(s){
+        showContent();
+        syncFromServer().finally(()=> initUnitsUI());
+      } else {
+        switchTab("register");
+      }
+
+      // مؤقت تبريد للإرسال المتكرر
+      setInterval(()=> tickCooldown(), 1000);
+    });
+
+    /******************************
+     * واجهات خادم (Apps Script)
+     ******************************/
+    async function apiPost(action, payload){
+      if(DEMO_MODE){
+        // محاكاة استجابات الخادم لأغراض العرض
+        await wait(400);
+        if(action==="register"){
+          return {ok:true, trainee_id: payload.trainee_id, progress_percent:0, completed_units:[], exam_unlocked:false};
+        }
+        if(action==="login"){
+          // قبول أي كلمة مرور في العرض التجريبي
+          return {ok:true, trainee_id: "demo-"+digitsOnly(payload.identifier).slice(-6) || uuidv4(), full_name:"متدرب تجريبي", email: payload.identifier.includes("@")? payload.identifier:"", phone: payload.identifier.includes("@")? "":"+2499xxxxxxx", progress_percent: getProgressPercent(), completed_units: Array.from(state.completedUnits), exam_unlocked: getProgressPercent()===100 };
+        }
+        if(action==="progress:update"){
+          return {ok:true, progress_percent: getProgressPercent(), exam_unlocked: getProgressPercent()===100};
+        }
+        if(action==="password:resend" || action==="password:reset"){
+          return {ok:true, cooldown:60};
+        }
+        if(action==="exam:event"){
+          return {ok:true};
+        }
+        return {ok:true};
+      }
+
+      const headers = {"Content-Type":"application/json", "X-API-Key": API_KEY};
+      const body = JSON.stringify({action, ...payload});
+      const res = await fetch(API_BASE, {method:"POST", headers, body});
+      let data = null;
+      try{ data = await res.json(); }catch(e){}
+      if(!res.ok || !data){
+        const msg = data && data.message ? data.message : `فشل الاتصال (${res.status})`;
+        throw new Error(msg);
+      }
+      return data;
+    }
+
+    function wait(ms){ return new Promise(r=> setTimeout(r, ms)); }
+
+    /*************************
+     * المعالجة: التسجيل
+     *************************/
+    async function onRegister(e){
+      e.preventDefault();
+      const full_name = $("#regFullName").value.trim();
+      const emailRaw = $("#regEmail").value.trim();
+      const countryCode = $("#regCountry").value;
+      const phoneRaw = $("#regPhone").value.trim();
+      const channel_preferred = $("#regChannel").value;
+      const terms = $("#regTerms").checked;
+
+      const email = emailRaw ? emailRaw : "";
+      const phone = fullPhone(countryCode, phoneRaw);
+      const registerMsg = $("#registerMsg");
+      registerMsg.textContent = "";
+
+      if(!terms){
+        registerMsg.innerHTML = "<span class='error'>الرجاء الموافقة على الشروط والأحكام.</span>";
+        return;
+      }
+      if(!email && !phone){
+        registerMsg.innerHTML = "<span class='error'>يرجى إدخال البريد الإلكتروني أو رقم الهاتف (أو كليهما).</span>";
+        return;
+      }
+      if(email && !validateEmail(email)){
+        registerMsg.innerHTML = "<span class='error'>صيغة البريد الإلكتروني غير صحيحة.</span>";
+        return;
+      }
+
+      const trainee_id = uuidv4();
+      const password_plain = generatePassword(10);
+
+      $("#btnRegister").disabled = true;
+
+      try{
+        const payload = { trainee_id, full_name, email, phone, channel_preferred, password_plain };
+        const res = await apiPost("register", payload);
+        if(!res.ok) throw new Error(res.message || "تعذّر إكمال التسجيل");
+
+        // حفظ الجلسة بعد التسجيل (يُفضّل توجيه المستخدم لإدخال كلمة المرور، لكن سنسهّل الدخول التجريبي)
+        state.session = { trainee_id, full_name, email, phone, progress_percent: 0 };
+        state.completedUnits = new Set(res.completed_units || []);
+        saveSession();
+        saveProgress();
+        // ملاحظة: كلمة المرور تُرسل عبر القنوات المحددة من الخادم ولا تُعرض هنا
+        registerMsg.innerHTML = "<span class='success'>تم إنشاء الحساب وإرسال كلمة المرور.</span>";
+        toast("تم إرسال كلمة المرور عبر البريد/الرسائل.", "success");
+
+        // انتقال للمحتوى
+        showContent();
+        initUnitsUI();
+      }catch(err){
+        registerMsg.innerHTML = `<span class='error'>${err.message || "حدث خطأ غير متوقع"}</span>`;
+      }finally{
+        $("#btnRegister").disabled = false;
+      }
+    }
+
+    /*************************
+     * المعالجة: تسجيل الدخول
+     *************************/
+    async function onLogin(e){
+      e.preventDefault();
+      const identifier = $("#loginIdentifier").value.trim();
+      const password = $("#loginPassword").value;
+
+      if(!identifier || !password){
+        $("#loginMsg").innerHTML = "<span class='error'>يرجى إدخال بيانات الدخول كاملة.</span>";
+        return;
+      }
+
+      $("#btnLogin").disabled = true;
+      try{
+        const res = await apiPost("login", {identifier, password});
+        if(!res.ok) throw new Error(res.message || "بيانات الدخول غير صحيحة");
+
+        state.session = {
+          trainee_id: res.trainee_id,
+          full_name: res.full_name || "متدرب",
+          email: res.email || "",
+          phone: res.phone || "",
+          progress_percent: res.progress_percent || 0
+        };
+        // مزامنة التقدم
+        state.completedUnits = new Set(res.completed_units || []);
+        saveSession();
+        saveProgress();
+        $("#loginMsg").innerHTML = "<span class='success'>مرحبًا بك!</span>";
+        toast("تم تسجيل الدخول بنجاح", "success");
+
+        showContent();
+        // مزامنة إضافية من الخادم
+        await syncFromServer();
+        initUnitsUI();
+
+      }catch(err){
+        $("#loginMsg").innerHTML = `<span class='error'>${err.message || "تعذر تسجيل الدخول"}</span>`;
+      }finally{
+        $("#btnLogin").disabled = false;
+      }
+    }
+
+    async function onForgotPassword(){
+      const identifier = $("#loginIdentifier").value.trim();
+      if(!identifier){
+        toast("أدخل بريدك أو رقم هاتفك أولًا.", "error"); return;
+      }
+      try{
+        $("#btnForgot").disabled = true;
+        const res = await apiPost("password:reset", {identifier});
+        if(!res.ok) throw new Error(res.message || "تعذر إصدار كلمة جديدة");
+        toast("تم إصدار كلمة جديدة وإرسالها.", "success");
+        startCooldown(60);
+      }catch(err){
+        toast(err.message || "تعذر تنفيذ الطلب", "error");
+      }finally{
+        $("#btnForgot").disabled = false;
+      }
+    }
+
+    function startCooldown(sec){
+      state.cooldown = sec;
+      updateResendBtn();
+    }
+    function tickCooldown(){
+      if(state.cooldown>0){
+        state.cooldown--;
+        updateResendBtn();
+      }
+    }
+    function updateResendBtn(){
+      const b = $("#btnResend");
+      if(state.cooldown>0){
+        b.disabled = true;
+        b.textContent = `إعادة إرسال (${state.cooldown}s)`;
+      }else{
+        b.disabled = false;
+        b.textContent = "إعادة إرسال كلمة المرور";
+      }
+    }
+    async function onResendPassword(){
+      const identifier = $("#loginIdentifier").value.trim() || (state.session?.email || state.session?.phone);
+      if(!identifier){ toast("أدخل بريدك أو هاتفك لإرسال كلمة المرور.", "error"); return; }
+      if(state.cooldown>0) return;
+      try{
+        $("#btnResend").disabled = true;
+        const res = await apiPost("password:resend", {identifier});
+        if(!res.ok) throw new Error(res.message || "تعذر الإرسال");
+        const cd = res.cooldown || 60;
+        startCooldown(cd);
+        toast("تم إرسال كلمة المرور مرة أخرى.", "success");
+      }catch(err){
+        toast(err.message || "فشل في الإرسال", "error");
+      }finally{
+        $("#btnResend").disabled = false;
+      }
+    }
+
+    function showContent(){
+      $("#authSection").classList.add("hidden");
+      $("#contentSection").classList.remove("hidden");
+      $("#logoutBtn").classList.remove("hidden");
+      updateProgressUI();
+      updateExamUI();
+    }
+
+    function doLogout(){
+      localStorage.removeItem(storageKeys.session);
+      if(state.session){
+        localStorage.removeItem(storageKeys.progress(state.session.trainee_id));
+      }
+      state.session = null;
+      state.completedUnits = new Set();
+      $("#logoutBtn").classList.add("hidden");
+      $("#contentSection").classList.add("hidden");
+      $("#authSection").classList.remove("hidden");
+      switchTab("login");
+      toast("تم تسجيل الخروج");
+    }
+
+    /***********************
+     * إنشاء واجهة الوحدات
+     ***********************/
+    function initUnitsUI(){
+      const grid = $("#unitsGrid");
+      grid.innerHTML = "";
+      // استعادة التقدم المحلي (إن وُجد)
+      if(state.session){
+        const local = loadProgress();
+        state.completedUnits = new Set(local.completed || state.completedUnits);
+      }
+      UNITS.forEach(unit=>{
+        const card = document.createElement("div");
+        card.className = "unit-card reveal";
+
+        const isDone = state.completedUnits.has(unit.id);
+        const statusClass = isDone ? "done" : "";
+
+        card.innerHTML = `
+          <div class="unit-header">
+            <div>
+              <div class="unit-badge">
+                <span class="badge" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                    <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span>الوحدة ${unit.id}</span>
+                <span class="status-dot ${statusClass}" aria-hidden="true"></span>
+              </div>
+              <div class="title" style="font-size:20px; margin-top:6px">${unit.title}</div>
+              <p class="muted" style="margin:6px 0 0">${unit.desc}</p>
+            </div>
+            <div>
+              <a class="pdf-link" href="${getRawUrl(unit.pdf)}" target="_blank" rel="noopener" title="تنزيل PDF">
+                ${svgPdf()}
+                تنزيل PDF
+              </a>
+            </div>
+          </div>
+
+          <div class="resources">
+            <div class="resource-row">
+              <span class="chip" title="ملفات صوتية">
+                ${svgAudio()}
+                صوتيات
+              </span>
+              ${ unit.audios.map(a => `
+                <span class="chip" title="${a.name}">${a.name}</span>
+              `).join("")}
+            </div>
+            ${ unit.audios.map(a => `
+              <div>
+                <div class="muted" style="font-weight:700; margin-bottom:4px">${a.name} <span id="dur-${unit.id}-${slug(a.name)}" class="muted"></span></div>
+                <audio controls preload="none" crossorigin="anonymous" data-dur-target="dur-${unit.id}-${slug(a.name)}">
+                  <source src="${getRawUrl(a.path)}" type="audio/mpeg">
+                  متصفحك لا يدعم تشغيل الصوت.
+                </audio>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="complete-row">
+            <div class="muted">علّم الوحدة كمكتملة عند انتهاء المراجعة.</div>
+            <div>
+              <button class="toggle-complete ${isDone? "":"off"}" data-unit="${unit.id}">
+                ${isDone? "إلغاء تعليم كمكتمل" : "أكملت هذه الوحدة"}
+              </button>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      // ملاحظات المدة للصوتيات
+      $$("#unitsGrid audio").forEach(player=>{
+        player.addEventListener("loadedmetadata", ()=>{
+          const dur = toMinSec(player.duration || 0);
+          const id = player.getAttribute("data-dur-target");
+          const el = document.getElementById(id);
+          if(el) el.textContent = `— المدة: ${dur}`;
+        }, {once:true});
+      });
+
+      // أزرار الاكتمال
+      $$("#unitsGrid .toggle-complete").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const unitId = parseInt(btn.getAttribute("data-unit"), 10);
+          const isDone = state.completedUnits.has(unitId);
+          const msg = isDone ? "هل تريد إلغاء تعليم الوحدة كمكتملة؟" : "هل تؤكد إكمال هذه الوحدة؟";
+          modal.open(msg, async ()=>{
+            if(isDone){ state.completedUnits.delete(unitId) } else { state.completedUnits.add(unitId) }
+            await onProgressChanged();
+          });
+        });
+      });
+
+      // تطبيق تأثير الكشف
+      $$("#unitsGrid .unit-card").forEach(el=> io.observe(el));
+      updateProgressUI();
+      updateExamUI();
+    }
+
+    function slug(s){ return s.toLowerCase().replace(/\s+/g,'-').replace(/[^\w\-]+/g,''); }
+
+    function getProgressPercent(){
+      const done = state.completedUnits.size;
+      return Math.round((done / UNITS.length) * 100);
+    }
+
+    async function onProgressChanged(){
+      saveProgress();
+      updateProgressUI();
+      updateExamUI();
+      try{
+        const res = await apiPost("progress:update", {
+          trainee_id: state.session?.trainee_id,
+          completed_units: Array.from(state.completedUnits),
+          progress_percent: getProgressPercent()
+        });
+        if(res?.exam_unlocked) examUnlockLocal(true);
+      }catch(e){
+        // تجاهل في حال عدم توفر الشبكة
+      }
+      // إعادة بناء واجهة الوحدات لتحديث الأزرار والنقاط
+      initUnitsUI();
+    }
+
+    function updateProgressUI(){
+      const percent = getProgressPercent();
+      $("#progressBar").style.width = `${percent}%`;
+      $("#progressLabel").textContent = `${percent}%`;
+    }
+
+    function examUnlockLocal(unlocked){
+      const btn = $("#examBtn");
+      const sec = $("#examSection");
+      const note = $("#examNote");
+      if(unlocked){
+        btn.disabled = false;
+        sec.classList.remove("exam-locked");
+        note.textContent = "بعد إكمال جميع الوحدات، يمكنك الآن الدخول إلى الامتحان النهائي.";
+      }else{
+        btn.disabled = true;
+        sec.classList.add("exam-locked");
+        note.textContent = "أكمل جميع الوحدات لفتح الامتحان.";
+      }
+    }
+
+    async function updateExamUI(){
+      const percent = getProgressPercent();
+      const localUnlock = percent === 100;
+      // استعلام من الخادم لتأكيد الفتح
+      try{
+        const res = await apiPost("progress:status", {
+          trainee_id: state.session?.trainee_id
+        });
+        const unlockedServer = res?.exam_unlocked ?? localUnlock;
+        examUnlockLocal(localUnlock && unlockedServer);
+      }catch(e){
+        // في حالة التعذر، استخدم الحالة المحلية فقط
+        examUnlockLocal(localUnlock);
+      }
+    }
+
+    async function onStartExam(){
+      const percent = getProgressPercent();
+      if(percent < 100){
+        toast("أكمل جميع الوحدات أولًا.", "error");
+        return;
+      }
+      // إشعار الخادم ببدء الامتحان
+      try{
+        await apiPost("exam:event", { trainee_id: state.session?.trainee_id, event: "started", ts: Date.now() });
+      }catch(e){}
+      // فتح نموذج Google Forms (سيتعين تفعيل الربط في الخادم لإخفاء الرابط حتى 100%)
+      window.open(GOOGLE_FORMS_URL, "_blank", "noopener");
+    }
+
+    async function syncFromServer(){
+      if(!state.session || DEMO_MODE) return;
+      try{
+        const res = await apiPost("progress:status", { trainee_id: state.session.trainee_id });
+        if(res?.completed_units){
+          state.completedUnits = new Set(res.completed_units);
+          saveProgress();
+          updateProgressUI();
+          updateExamUI();
+        }
+      }catch(e){
+        // تجاهل
+      }
+    }
+
+    /*******************
+     * أيقونات SVG
+     *******************/
+    function svgPdf(){
+      return `
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 7h8M8 11h8M8 15h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+    function svgAudio(){
+      return `
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 18V6l9-2v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
+          <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      `;
+    }
+  </script>
+</body>
+</html>
